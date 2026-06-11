@@ -29,8 +29,10 @@ echo 编译成功: %CD%\%OUT%
 exit /b 0
 
 :run
-echo 正在运行 ^(go run .^)...
-go run .
+echo 正在编译并运行 %OUT% ...
+go build -o "%OUT%" .
+if errorlevel 1 exit /b 1
+"%OUT%"
 exit /b %errorlevel%
 
 :all

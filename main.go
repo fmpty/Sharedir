@@ -62,16 +62,20 @@ func main() {
 }
 
 func portFromExeName() int {
-	port := 80
+	port := 8080
 	exe, err := os.Executable()
-	if err != nil {
-		return port
+	if err == nil {
+		re := regexp.MustCompile(`(?i)\[(.*)\]`)
+		match := re.FindStringSubmatch(filepath.Base(exe))
+		if len(match) >= 2 {
+			if p, err := strconv.Atoi(match[1]); err == nil && p > 0 {
+				return p
+			}
+		}
 	}
-	re := regexp.MustCompile(`(?i)\[(.*)\]`)
-	match := re.FindStringSubmatch(filepath.Base(exe))
-	if len(match) >= 2 {
-		if p, err := strconv.Atoi(match[1]); err == nil && p > 0 {
-			port = p
+	if p := os.Getenv("SHARDIR_PORT"); p != "" {
+		if v, err := strconv.Atoi(p); err == nil && v > 0 {
+			return v
 		}
 	}
 	return port

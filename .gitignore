@@ -1,6 +1,7 @@
 # Build output
 dist/
 *.exe
+Shardir[8080]
 rsrc.syso
 
 # Go
