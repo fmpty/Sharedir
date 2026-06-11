@@ -1,0 +1,13 @@
+{
+  "ssh": {
+    "host": "127.0.0.1",
+    "port": 22,
+    "username": "user",
+    "privateKeyPath": "",
+    "passphrase": ""
+  },
+  "remoteBasePath": "/home/user/work/shardir",
+  "runCommand": "bash .vscode/F5_shell.sh",
+  "localCommand": ".vscode/F6_cmd.cmd",
+  "localCommand1": ".vscode/F7_cmd.cmd"
+}
